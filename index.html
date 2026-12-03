@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michaela Eamma Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e2240;--ink:#f4f1e8;--sea:#13305a;--brown:#5d82b8;--mag:#f2a900;--soft:#a9b8cf;--line:#26446e;--panel:#132c52;--deep:#081a33}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;font-size:17px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;display:inline-block}
+nav a:hover,nav a:focus-visible{color:var(--mag)}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Michaela Eamma</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">ImpactMap</a></li>
+      <li><a href="#gies">GIES</a></li>
+      <li><a href="#misc">Miscellaneous</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--sea);min-height:clamp(520px,78svh,760px);display:flex;align-items:flex-end;padding:max(5vw,16px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:relative;background:var(--panel);border:1.5px solid var(--mag);padding:clamp(20px,3vw,36px);max-width:560px;box-shadow:8px 8px 0 var(--deep)}
+.legend h1{font-size:clamp(40px,6vw,64px)}
+.legend .sub{font-size:19px;font-weight:600;margin:12px 0 20px;color:var(--mag)}
+.key{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px}
+.key li{display:flex;align-items:center;gap:12px}
+.key svg{position:static;width:36px;height:16px;flex:none}
+.scale{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--soft)}
+.scale i{display:block;width:120px;height:8px;background:linear-gradient(90deg,var(--mag) 0 25%,transparent 25% 50%,var(--mag) 50% 75%,transparent 75%);border:1px solid var(--mag)}
+</style>
+<header class="hero">
+  <svg id="topo" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="legend">
+    <h1>Michaela Eamma</h1>
+    <p class="sub">GIS design portfolio</p>
+    <p>Ten years of turning spatial data into maps people can read, trust and act on.</p>
+    <ul class="key">
+      <li><svg viewBox="0 0 36 16"><path d="M2 8h32" stroke="var(--mag)" stroke-width="3" stroke-dasharray="6 4" fill="none"/></svg>Featured route: Academic and Professional Experience</li>
+      <li><svg viewBox="0 0 36 16"><path d="M2 11c8-8 24-8 32 0" stroke="var(--brown)" stroke-width="2.2" fill="none"/></svg>Index contour: Ten years of practice</li>
+      <li><svg viewBox="0 0 36 16"><path d="M18 2l7 12H11z" fill="var(--mag)"/></svg>Benchmarks: GISP and Esri Enterprise certified</li>
+    </ul>
+    <div class="scale"><i></i>Scale: one decade</div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about h2{margin-bottom:24px}
+.sheet{background:var(--panel);border:1.5px solid var(--ink)}
+.sheet h3{padding:14px 20px;border-bottom:1.5px solid var(--mag);background:var(--mag);color:var(--deep);font-size:17px}
+.sheet dl{margin:0}
+.sheet div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.sheet div:last-child{border-bottom:0}
+.sheet dt{color:var(--soft);font-size:14px}
+.sheet dd{margin:0;font-weight:600}
+.sheet dd span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sheet div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="about" class="band">
+  <div class="wrap about">
+    <div>
+      <h2>Hello, and welcome</h2>
+      <p>My name is Michaela Eamma, and I've been practicing GIS and cartography for ten years. Over that time, I've learned that a good map does more than show where things are. It tells a story, makes complex information clear, and helps people make better decisions about the world around them. This portfolio is a collection of work that reflects that belief.</p>
+      <p>My path to GIS has been shaped by a background in the earth and environmental sciences. I hold an MS in Environmental Engineering from Southern Methodist University (SMU) and a second MS in Geology from Texas Christian University (TCU). Those programs gave me a strong grounding in the physical systems that so much spatial data describes, from watersheds and land use to subsurface geology. They also taught me to approach every project with a scientific lens, which means asking the right questions, understanding the data's limits, and making sure the final product is both accurate and meaningful.</p>
+      <p>I'm a certified GIS Professional (GISP) and an Esri ArcGIS Enterprise Administration Professional. Together, these show my experience on both sides of GIS work: the analytical and cartographic skills needed to turn data into insight, and the technical skills needed to build and maintain the enterprise systems that make that data available to the people who need it.</p>
+    </div>
+    <aside class="sheet" aria-label="Profile summary">
+      <h3>Survey data</h3>
+      <dl>
+        <div><dt>Experience</dt><dd>10 years in GIS and cartography</dd></div>
+        <div><dt>Education</dt><dd>MS, Environmental Engineering<span>Southern Methodist University</span></dd></div>
+        <div><dt></dt><dd>MS, Geology<span>Texas Christian University</span></dd></div>
+        <div><dt>Certifications</dt><dd>GISP<span>Certified GIS Professional</span></dd></div>
+        <div><dt></dt><dd>Esri ArcGIS Enterprise Administration Professional</dd></div>
+        <div><dt>Recent role</dt><dd>GIS Project Manager<span>Oncor Electric Delivery</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+.work{background:var(--deep);color:var(--ink)}
+.work .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-bottom:40px}
+.work .role{color:var(--mag);font-weight:600;margin:14px 0 0}
+.work p{color:var(--ink)}
+.shot{margin:4px 0 24px}
+.shot img{display:block;width:100%;height:auto;border:1.5px solid var(--mag)}
+.shot figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.gallery{display:grid;gap:16px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;border:1.5px solid var(--mag)}
+.gallery figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.gallery .main figcaption{font-size:15px;color:var(--ink);font-weight:600}
+.aside{margin:24px 0 0;font-size:15px;color:var(--soft)}
+.aside a{color:var(--mag);font-weight:600}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.work .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.subs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work" class="band work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>ImpactMap</h2>
+        <p class="role">Project manager · SMU Hunt Institute for Engineering and Humanity</p>
+      </div>
+      <div>
+        <p>As Lead Enterprise Geospatial Consultant to Southern Methodist University's Hunt Institute for Engineering and Humanity, I served as project manager for the ImpactMap project. ImpactMap brought together data on community social needs and mapped it against the services nonprofits offer to address them. By placing need and supply side by side, the project showed where resources were reaching the people who needed them and where gaps remained, giving nonprofits, funders, and community leaders a clearer picture of where to focus their efforts.</p>
+        <figure class="shot">
+          <img src="impactmap-hub.jpg" width="1892" height="902" alt="Texas ImpactMap Hub homepage with a West Texas canyon banner, an Explore the Data search bar, and a welcome introduction">
+          <figcaption>The Texas ImpactMap Hub homepage</figcaption>
+        </figure>
+        <p>The project was built around twelve mini-maps, each dedicated to a different topic related to social impact. Rather than packing every dataset into one crowded map, this modular design let each map focus on a single issue, showing the level of need in a community alongside the nonprofit services working to meet it. Users could explore one topic in depth or move between maps to compare how needs and resources overlapped across different issues.</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="main">
+        <img src="minimaps.jpg" width="1897" height="907" loading="lazy" alt="ImpactMap MiniMaps page showing topic cards for Climate Action and Environment, Community Participation, Education and Lifelong Learning, Economy and Business Activities, Health and Wellbeing, Food and Diet, Infrastructure, and Technology">
+        <figcaption>The MiniMaps page, where users choose an impact category to explore</figcaption>
+      </figure>
+      <div class="subs">
+        <figure>
+          <img src="minimap-education.jpg" width="1897" height="906" loading="lazy" alt="Education and Lifelong Learning mini-map showing educational attainment across Texas counties">
+          <figcaption>Education &amp; Lifelong Learning</figcaption>
+        </figure>
+        <figure>
+          <img src="minimap-community.jpg" width="1897" height="907" loading="lazy" alt="Community Participation mini-map showing the Social Vulnerability Index across Texas">
+          <figcaption>Community Participation</figcaption>
+        </figure>
+        <figure>
+          <img src="minimap-climate.jpg" width="1892" height="905" loading="lazy" alt="Climate Action and Environment mini-map showing Texas ecoregions">
+          <figcaption>Climate Action &amp; Environment</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="aside">The project also supports the <a href="https://impactmap-smudallas.hub.arcgis.com/pages/impact-enterprise-awards">Impact Enterprise Awards</a>, which recognize Texas organizations driving social and environmental change, and every nominee is added to ImpactMap.</p>
+  </div>
+</section>
+
+<style>
+.gies{background:var(--sea)}
+.gies h2{margin-bottom:32px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.proj h3{font-size:26px;margin-bottom:14px}
+.proj figure{margin:0}
+.proj img{display:block;width:100%;height:auto;border:1.5px solid var(--mag)}
+.proj figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;background:var(--mag);color:var(--deep);font-weight:800;text-decoration:none;border:2px solid var(--mag)}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--mag)}
+.proj+.proj{margin-top:48px;padding-top:48px;border-top:1px solid var(--line)}
+.proj.rev{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:760px){.proj,.proj.rev{grid-template-columns:minmax(0,1fr)}.proj.rev figure{order:2}}
+</style>
+<section id="gies" class="band gies">
+  <div class="wrap">
+    <h2>Global Inclusive Economy Society</h2>
+    <article class="proj">
+      <div>
+        <h3>Bridging the Vision Gap</h3>
+        <p>Bridging the Vision Gap maps vision-related disability alongside vision care and medical services across Texas. The goal of the project was to determine how medical care resources could best be routed to rural communities where people experience blindness and other vision loss. By bringing disability prevalence, clinical studies, doctors and population data into one view, the map highlights where need is high and services are far away, helping guide decisions about where care should go next.</p>
+        <a class="btn" href="https://storymaps.arcgis.com/stories/d3e398f387864f74a4dd1113aae950f1">View the StoryMap</a>
+      </div>
+      <figure>
+        <img src="vision-gap.jpg" width="1917" height="906" loading="lazy" alt="Texas map of vision disability prevalence by area in blue to yellow shading, with stars marking vision clinical studies and circles for major city populations">
+        <figcaption>Vision disability prevalence across Texas, with clinical study sites and major city populations</figcaption>
+      </figure>
+    </article>
+    <article class="proj rev">
+      <figure>
+        <img src="rural-resilience.jpg" width="1917" height="907" loading="lazy" alt="Rural Resilience Atlas showing Tunisia shaded by local poverty rate in light to dark blue, with layer panels for Household, Community and Society">
+        <figcaption>The Tunisia atlas, showing poverty rate at the local level</figcaption>
+      </figure>
+      <div>
+        <h3>Rural Resilience Atlas</h3>
+        <p>The Rural Resilience Atlas is a country-by-country mapping initiative that plots local data across 24 supply- and demand-based categories. Layers are organized into household, community and society themes, from basic needs and resilience to participation and thriving, so users can see what a region needs alongside the resources, investment and opportunity available to meet it. The Tunisia atlas, shown here, maps indicators such as local poverty rates, education institutions, agricultural job creation and private investment.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.misc{background:var(--deep)}
+.misc h2{margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.cards figure{margin:0}
+.cards img{display:block;width:100%;height:auto;border:1.5px solid var(--mag);background:#fff}
+.cards h3{margin:18px 0 8px}
+.cards p{font-size:16px;margin:0}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="misc" class="band misc">
+  <div class="wrap">
+    <h2>Miscellaneous</h2>
+    <div class="cards">
+      <figure>
+        <img src="texas-wind.jpg" width="800" height="1027" loading="lazy" alt="Map of annual average wind speed across Texas, from purple low speeds in East Texas to red high speeds in West Texas and along the Gulf Coast">
+        <figcaption>
+          <h3>Texas Wind Speeds</h3>
+          <p>A statewide map of annual average wind speed, highlighting the strong, steady winds across West Texas and the Gulf Coast that make Texas the nation's leading producer of wind energy.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="broadband.jpg" width="800" height="728" loading="lazy" alt="Map of FCC broadband scores by census tract across Texas with inset maps of Austin, Dallas-Fort Worth, San Antonio and Houston">
+        <figcaption>
+          <h3>FCC Broadband Score by Census Tract</h3>
+          <p>A look at the digital divide in Texas, comparing broadband speeds across rural and urban census tracts, with insets showing the gaps that still exist within Austin, Dallas-Fort Worth, San Antonio and Houston.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.practice h2{margin-bottom:32px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.col{border-top:3px solid var(--mag);padding-top:18px}
+.col h3{margin-bottom:10px}
+.col p{font-size:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="practice" class="band practice">
+  <div class="wrap">
+    <h2>What I bring to a project</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>Cartography and design</h3>
+        <p>Maps built around the question they need to answer, with clear hierarchy, honest symbology and layouts that work in print and on screen.</p>
+      </div>
+      <div class="col">
+        <h3>Enterprise GIS</h3>
+        <p>Planning, administering and maintaining ArcGIS Enterprise systems so that data is secure, current and available to the people who rely on it.</p>
+      </div>
+      <div class="col">
+        <h3>Environmental and geologic analysis</h3>
+        <p>Spatial analysis grounded in graduate training in environmental engineering and geology, from watersheds and land use to the subsurface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--sea)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact p{font-size:18px;margin:16px 0 0}
+.card{background:var(--panel);border:1.5px solid var(--mag);padding:24px}
+.card div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.card div:last-child{border:0}
+.card dt{color:var(--soft);font-size:14px}
+.card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.card a{color:var(--mag)}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's map something together</h2>
+      <p>Thank you for taking the time to explore my portfolio. If you have questions or would like to talk about a potential collaboration, please reach out.</p>
+    </div>
+    <dl class="card">
+      <div><dt>Email</dt><dd><a href="mailto:michaelaeamma@gmail.com">michaelaeamma@gmail.com</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/michaela-eamma-gisp-69b279a9">linkedin.com/in/michaela-eamma-gisp</a></dd></div>
+      <div><dt>Based in</dt><dd>Arlington, Texas</dd></div>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap">© Michaela Eamma · GIS design portfolio</div></footer>
+
+<script>
+{
+  let seed=7;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const ns='http://www.w3.org/2000/svg';
+
+  const topo=document.getElementById('topo');
+  const peaks=[[980,300,26],[1220,620,18],[620,640,14],[300,180,12],[1320,120,10]];
+  let out='';
+  for(const [cx,cy,n] of peaks){
+    const ph=[rnd()*6.28,rnd()*6.28,rnd()*6.28];
+    for(let k=n;k>=1;k--){
+      const base=k*24;
+      let d='';
+      for(let i=0;i<=72;i++){
+        const t=i/72*Math.PI*2;
+        const r=base*(1+.16*Math.sin(2*t+ph[0])+.09*Math.sin(3*t+ph[1]+k*.08)+.05*Math.sin(5*t+ph[2]));
+        d+=(i?'L':'M')+(cx+r*Math.cos(t)*1.25).toFixed(1)+' '+(cy+r*Math.sin(t)).toFixed(1);
+      }
+      const idx=k%5===0;
+      out+=`<path d="${d}Z" fill="${k===n?'var(--bg)':'none'}" stroke="var(--brown)" stroke-width="${idx?2.2:.9}" opacity="${idx?.9:.55}"/>`;
+    }
+  }
+  out+=`<path id="route" d="M120 760 C 380 640, 520 520, 700 470 S 900 330, 980 300 S 1160 420, 1220 620" fill="none" stroke="var(--mag)" stroke-width="4" stroke-dasharray="14 9" stroke-linecap="round"/>`;
+  for(const [x,y] of [[980,300],[1220,620],[700,470]]){
+    out+=`<path d="M${x} ${y-14}l12 21h-24z" fill="var(--mag)" stroke="var(--deep)" stroke-width="2"/>`;
+  }
+  topo.innerHTML=out;
+
+}
+</script>
+</body>
